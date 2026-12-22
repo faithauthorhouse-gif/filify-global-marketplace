@@ -55,7 +55,7 @@ function ListingDetail() {
           <div className="detail-grid">
             <div className="detail-main-column">
               <div className={`detail-image-wrap ${listing.region === "Africa" ? "detail-image-wrap--africa" : "detail-image-wrap--caribbean"}`}>
-                <img src={listing.image} alt={`Illustrative ${listing.commodity.toLowerCase()} product photograph`} fetchPriority="high" decoding="async" />
+                <img src={listing.image} alt={`Illustrative ${listing.commodity.toLowerCase()} product photograph`} fetchPriority="high" width={800} height={800} decoding="async" />
                 <span className="detail-image-stamp"><Sparkles size={14} /> Illustrative product image</span>
               </div>
               <section className="detail-spec-section" aria-labelledby="spec-title">

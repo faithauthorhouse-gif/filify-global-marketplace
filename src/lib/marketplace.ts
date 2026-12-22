@@ -19,11 +19,11 @@ export interface Listing {
 }
 
 export interface ListingFilters {
-  q?: string;
-  country?: string;
-  region?: string;
-  commodity?: string;
-  supplierType?: string;
+  q?: string | undefined;
+  country?: string | undefined;
+  region?: string | undefined;
+  commodity?: string | undefined;
+  supplierType?: string | undefined;
 }
 
 const notProvided = "Not supplied in this illustrative listing";

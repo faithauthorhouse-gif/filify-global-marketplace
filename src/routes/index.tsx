@@ -43,7 +43,7 @@ const searchSchema = z.object({
   region: z.string().optional(),
   commodity: z.string().optional(),
   supplierType: z.string().optional(),
-  page: z.coerce.number().int().catch(1),
+  page: z.coerce.number().int().catch(1).optional(),
 });
 
 type SearchPatch = {
@@ -116,7 +116,7 @@ function Index() {
     supplierType: search.supplierType,
   });
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const currentPage = Math.min(Math.max(1, search.page), pageCount);
+  const currentPage = Math.min(Math.max(1, search.page ?? 1), pageCount);
   const visibleListings = paginateListings(filtered, currentPage, PAGE_SIZE);
   const africanListings = visibleListings.filter((listing) => listing.region === "Africa");
   const caribbeanListings = visibleListings.filter((listing) => listing.region === "Caribbean");
@@ -155,6 +155,8 @@ function Index() {
                 src="/filify-hero.webp"
                 alt="Illustrative still life of cocoa, tropical produce and botanicals"
                 fetchPriority="high"
+                width={1600}
+                height={900}
                 decoding="async"
               />
               <div className="hero-image-wash" />
@@ -430,7 +432,7 @@ function ListingCard({ listing, onEnquire }: { listing: Listing; onEnquire: (lis
   return (
     <article className={`listing-card ${regionClass}`}>
       <div className="listing-card-photo">
-        <img src={listing.image} alt={`Illustrative ${listing.commodity.toLowerCase()} product photograph`} loading="lazy" decoding="async" />
+        <img src={listing.image} alt={`Illustrative ${listing.commodity.toLowerCase()} product photograph`} loading="lazy" width={800} height={800} decoding="async" />
         <span className="illustrative-stamp">Illustrative profile</span>
       </div>
       <div className="listing-card-body">
@@ -440,7 +442,8 @@ function ListingCard({ listing, onEnquire }: { listing: Listing; onEnquire: (lis
         <p className="supplier-location">{listing.country} <span>·</span> {listing.city}</p>
         <div className="verification-label"><ShieldAlert size={14} /> Verification not performed</div>
         <dl className="listing-details-mini">
-          <div><dt>Grade</dt><dd>{listing.grade}</dd></div>
+          <div><dt>Grade</dt><dd>Not supplied</dd></div>
+          <div><dt>Specifications</dt><dd>Not supplied</dd></div>
           <div><dt>FOB / MOQ</dt><dd>Not supplied</dd></div>
         </dl>
         <div className="listing-card-actions">
