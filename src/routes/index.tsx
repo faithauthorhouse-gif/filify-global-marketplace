@@ -152,8 +152,8 @@ function Index() {
             </div>
             <div className="hero-visual">
               <img
-                src="/filify-hero.webp"
-                alt="Illustrative still life of cocoa, tropical produce and botanicals"
+                src="/filify-hero-seaport.webp"
+                alt="Illustrative container ship and cargo terminal at an international seaport"
                 fetchPriority="high"
                 width={1600}
                 height={900}
