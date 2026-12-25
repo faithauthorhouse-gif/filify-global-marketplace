@@ -65,7 +65,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container-shell footer-bottom">
-        <span>© {new Date().getFullYear()} Filify. An agricultural trade platform concept.</span>
+        <span>© {new Date().getFullYear()} | eStore700 Limited. All rights reserved.</span>
         <span className="footer-demo-note"><span /> Illustrative preview · no live trade data</span>
       </div>
     </footer>
